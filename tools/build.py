@@ -118,7 +118,44 @@ page=f'''<!DOCTYPE html>
 
 <section class="end"><div class="hold"><div class="in"><h2>The next film is about something else you’re {mark('sure of.')}</h2><div class="acts"><a class="btn" href="{SUB}">Subscribe on YouTube</a></div></div></div></section>
 </main>
-<footer><span>Aletheia Axiom</span><span><a href="{CH}">YouTube</a> &nbsp; <a href="{SRC}">Sources and credits</a></span><p class="cred">Galaxy photo: <a href="https://esahubble.org/images/heic0602a/">European Space Agency &amp; NASA</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped, recoloured and turned into 3D. Project investigators for the original Hubble data: K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), and Y.-H. Chu (University of Illinois, Urbana). Image processing: Davide De Martin (ESA/Hubble). CFHT image: Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum. NOAO image: George Jacoby, Bruce Bohannan, Mark Hanna/NOAO/AURA/NSF.</p></footer>
+<footer><span>Aletheia Axiom</span><span><a href="{CH}">YouTube</a> &nbsp; <a href="{SRC}">Sources and credits</a> &nbsp; <a href="impressum.html">Impressum</a> &nbsp; <a href="datenschutz.html">Privacy (Datenschutz)</a></span><p class="cred">Galaxy photo: <a href="https://esahubble.org/images/heic0602a/">European Space Agency &amp; NASA</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped, recoloured and turned into 3D. Project investigators for the original Hubble data: K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), and Y.-H. Chu (University of Illinois, Urbana). Image processing: Davide De Martin (ESA/Hubble). CFHT image: Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum. NOAO image: George Jacoby, Bruce Bohannan, Mark Hanna/NOAO/AURA/NSF.</p></footer>
 <script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/lenis.min.js"></script><script src="engine.js"></script><script src="sound.js"></script><script src="main.js"></script>
 </body></html>'''
 (ROOT/'site/index.html').write_text(page,encoding='utf-8')
+
+
+# Impressum and privacy page. Address is the rented one, never a private address.
+ADDR='Aletheia Axiom<br>Flavio Charilaos Werner<br>c/o Online-Impressum 14545<br>Europaring 90<br>53757 Sankt Augustin<br>Deutschland'
+MAIL='<a href="mailto:contact@aletheiaaxiom.com">contact@aletheiaaxiom.com</a>'
+HUB='https://mein.online-impressum.de/aletheia-axiom/'
+def legal(name,title,body):
+    (ROOT/'site'/name).write_text(f'''<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>{title} | Aletheia Axiom</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050507">
+<link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"></head><body>
+<main class="legal"><p><a class="back" href="./">Back to Aletheia Axiom</a></p><h1>{title}</h1>{body}</main>
+<footer><span>Aletheia Axiom</span><span><a href="impressum.html">Impressum</a> &nbsp; <a href="datenschutz.html">Privacy (Datenschutz)</a></span></footer>
+</body></html>''',encoding='utf-8')
+
+legal('impressum.html','Impressum',f'''
+<p>{ADDR}</p>
+<p>E-Mail: {MAIL}<br>Zweiter Kontaktweg: <a href="{HUB}#zweiterkontaktweg">Kontaktformular</a></p>
+<h2>Geltungsbereich</h2><p>Dieses Impressum gilt für diese Website und für den YouTube-Kanal <a href="{CH}">Aletheia Axiom</a>.</p>
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2><p>Flavio Charilaos Werner, Anschrift wie oben</p>
+<h2>Zuständige Aufsichtsbehörde</h2><p>Landesanstalt für Kommunikation Baden-Württemberg, <a href="https://www.lfk.de/">lfk.de</a><br>Sitzland: Deutschland</p>
+<h2>Umsatzsteuer</h2><p>Kein Ausweis von Umsatzsteuer, da Kleinunternehmer nach § 19 UStG.</p>
+<h2>Verbraucherstreitbeilegung</h2><p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>''')
+
+legal('datenschutz.html','Datenschutzerklärung',f'''
+<p lang="en">In short: this site sets no cookies, has no analytics and loads nothing from YouTube until you click a link. The host, GitHub, logs your IP address for security.</p>
+<h2>Verantwortlich</h2><p>{ADDR}<br>E-Mail: {MAIL}</p>
+<h2>Aufruf der Website</h2><p>Die Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf überträgt dein Browser technisch nötige Daten an GitHub, vor allem deine IP-Adresse, den Zeitpunkt, die aufgerufene Datei und Angaben zu Browser und Gerät. GitHub speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Ich selbst bekomme diese Protokolle nicht. Wie lange sie gespeichert werden, legt GitHub fest.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist, die Website sicher und zuverlässig bereitzustellen. Dabei werden Daten in die USA übertragen. Mehr dazu steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+<h2>Keine Cookies, kein Tracking</h2><p>Diese Website setzt keine Cookies, speichert nichts in deinem Browser und nutzt keine Statistik- oder Werbedienste. Schriften, Bilder und Skripte kommen vom selben Hoster wie die Seite.</p>
+<h2>Links zu YouTube und anderen Seiten</h2><p>Die Filme sind nur verlinkt und nicht eingebettet. Erst wenn du auf einen Link klickst, öffnet sich die fremde Seite, und deren Anbieter verarbeitet deine Daten. Bei YouTube ist das Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Es gilt die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+<h2>Kontakt per E-Mail</h2><p>Wenn du mir schreibst, verarbeite ich deine Adresse und deine Nachricht, um zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Anfragen zu einem Vertrag Art. 6 Abs. 1 lit. b DSGVO. Das Postfach läuft über Microsoft 365. Ich lösche Nachrichten, wenn sie nicht mehr gebraucht werden und keine gesetzliche Aufbewahrungspflicht besteht.</p>
+<p>Das <a href="{HUB}#zweiterkontaktweg">Kontaktformular</a> liegt auf der Seite von Online-Impressum.de. Dort gilt die <a href="https://online-impressum.de/datenschutzerklaerung/">Datenschutzerklärung dieses Anbieters</a>.</p>
+<h2>Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Eine Mail an {MAIL} genügt.</p>
+<p><strong>Widerspruch: Du kannst einer Verarbeitung nach Art. 6 Abs. 1 lit. f DSGVO jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben.</strong></p>
+<p>Du kannst dich außerdem bei einer Datenschutzbehörde beschweren, zum Beispiel beim <a href="https://www.baden-wuerttemberg.datenschutz.de/">Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg</a>.</p>
+<p>Stand: Dezember 2026</p>''')

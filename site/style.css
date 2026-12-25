@@ -180,3 +180,7 @@ footer a{padding:8px 0;display:inline-block}
 @media(max-width:820px){#sound{right:10px;bottom:10px;padding:8px 12px}#sound span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.fine{padding-right:44px}}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}[tabindex="-1"]:focus{outline:0}
 .cap,.hero{will-change:opacity,transform,filter}
+
+.legal{max-width:44rem;margin:0 auto;padding:40px var(--gut) 60px;font-size:18px;line-height:1.6;overflow-wrap:break-word}
+.legal h1{font:500 clamp(34px,7vw,56px)/1.1 var(--serif);margin:28px 0 24px;hyphens:auto}.legal h2{font:500 25px/1.25 var(--serif);margin:34px 0 8px}
+.legal p{margin:0 0 14px}.legal a{color:var(--white);text-underline-offset:3px}.legal .back{display:inline-block;padding:10px 0}
